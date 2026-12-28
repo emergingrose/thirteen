@@ -81,7 +81,7 @@ function Thirteen({ saved }: { saved: SavedState }) {
           ritual={ritual}
           burnMode={prefs.burnMode}
           now={now}
-          onBurn={() => dispatch({ type: 'burnByHand' })}
+          onBurn={(due) => dispatch({ type: 'burnByHand', due })}
           onSeen={() => dispatch({ type: 'markSeen' })}
         />
       );

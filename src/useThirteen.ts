@@ -23,7 +23,7 @@ type Action =
   | { type: 'write'; index: number; text: string }
   | { type: 'setPrefs'; prefs: Prefs }
   | { type: 'seal'; endsAt: number }
-  | { type: 'burnByHand' }
+  | { type: 'burnByHand'; due: number }
   | { type: 'markSeen' }
   | { type: 'startOver' };
 
@@ -58,7 +58,7 @@ function reduce(state: State, action: Action, now: number): State {
         ritual: sealRitual(state.draft, action.endsAt, prefs.timing, now),
       };
     case 'burnByHand':
-      return ritual ? { ...state, ritual: burnByHand(ritual, now) } : state;
+      return ritual ? { ...state, ritual: burnByHand(ritual, action.due) } : state;
     case 'markSeen':
       return ritual ? { ...state, ritual: { ...ritual, unseen: 0 } } : state;
     case 'startOver':

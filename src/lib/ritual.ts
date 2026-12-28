@@ -88,8 +88,9 @@ function burn(ritual: Ritual, count: number): Ritual {
   return { ...ritual, slips: ritual.slips.slice(count), times: ritual.times.slice(count) };
 }
 
-export function burnByHand(ritual: Ritual, now: number): Ritual {
-  return readyCount(ritual, now) > 0 ? burn(ritual, 1) : ritual;
+/** Burns the slip due at `due`, early or on time, unless it already went by itself. */
+export function burnByHand(ritual: Ritual, due: number): Ritual {
+  return ritual.times[0] === due ? burn(ritual, 1) : ritual;
 }
 
 /** Burns every slip whose time ran out. Returns the same object when there are none. */

@@ -56,13 +56,25 @@ test('an ignored slip burns at midnight, with at least two hours of grace', () =
   assert.equal(deadline(at(1, 23)), at(2, 1));
 });
 
-test('by hand: only a ready slip burns', () => {
+test('by hand: a ready slip burns', () => {
   const ritual = sealRitual(intentions, at(12, 21), 'evening', at(1, 12));
-  assert.equal(burnByHand(ritual, at(1, 20)), ritual);
   assert.equal(readyCount(ritual, at(1, 21)), 1);
-  const burned = burnByHand(ritual, at(1, 21));
+  const burned = burnByHand(ritual, ritual.times[0]);
   assert.deepEqual(burned.slips, ritual.slips.slice(1));
   assert.equal(readyCount(burned, at(1, 22)), 0);
+});
+
+test('by hand: burning early uses up the next turn and leaves the rest alone', () => {
+  const ritual = sealRitual(intentions, at(12, 21), 'evening', at(1, 12));
+  const burned = burnByHand(ritual, ritual.times[0]);
+  assert.deepEqual(burned.times, ritual.times.slice(1));
+  assert.equal(burnOverdue(burned, 'self', at(1, 23)), burned);
+});
+
+test('by hand: a slip that already burned by itself does not take another with it', () => {
+  const ritual = sealRitual(intentions, at(12, 21), 'evening', at(1, 12));
+  const settled = burnOverdue(ritual, 'hand', at(2, 0));
+  assert.equal(burnByHand(settled, ritual.times[0]), settled);
 });
 
 test('overdue slips burn by themselves, sooner in self mode', () => {
