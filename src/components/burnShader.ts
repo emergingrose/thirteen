@@ -1,15 +1,20 @@
 import { Skia } from '@shopify/react-native-skia';
 
 /**
- * A folded piece of paper that burns from its bottom edge up.
+ * A folded piece of paper that a match sets alight from its bottom edge up.
+ * strike: 0 the match rests unlit below the paper, 1 its flame touches the edge.
  * progress: 0 whole, 1 gone. lit: 0 smouldering, 1 in full flame.
  */
 export const burnShader = Skia.RuntimeEffect.Make(`
 uniform float2 origin;
 uniform float2 size;
+uniform float strike;
 uniform float progress;
 uniform float lit;
 uniform float time;
+
+// Where along the paper the match touches it.
+const float TOUCH = 0.42;
 
 float hash(float2 p) {
   p = fract(p * float2(123.34, 456.21));
@@ -33,7 +38,42 @@ float fbm(float2 p) {
 
 // How far above the paper's bottom edge the fire has reached at this x, in paper heights.
 float burnLine(float x) {
-  return mix(-0.3, 1.3, progress) + (fbm(float2(x * 0.035, 3.7)) - 0.5) * 0.55;
+  float away = (x - origin.x) / size.x - TOUCH;
+  float spread = 0.45 * exp(-away * away * 40.0) * smoothstep(0.0, 0.12, progress) - 0.5 * abs(away);
+  return mix(-0.3, 1.3, progress) + (fbm(float2(x * 0.035, 3.7)) - 0.5) * 0.55 + spread * (1.0 - progress);
+}
+
+float3 fireColor(float heat) {
+  float3 fire = mix(float3(0.88, 0.22, 0.06), float3(1.0, 0.5, 0.12), smoothstep(0.15, 0.65, heat));
+  return mix(fire, float3(1.0, 0.82, 0.38), smoothstep(0.7, 1.0, heat));
+}
+
+// Premultiplied, so it can be laid over the burning paper.
+float4 matchstick(float2 xy) {
+  float leaving = smoothstep(0.14, 0.26, progress);
+  float2 tip = origin + float2(size.x * TOUCH, size.y + mix(34.0, 9.0, strike) + 30.0 * leaving);
+  float2 along = float2(0.9, 0.436);
+  float2 p = xy - tip;
+  float t = dot(p, along);
+  float across = dot(p, float2(-along.y, along.x));
+
+  float wood = smoothstep(0.7, -0.7, max(abs(across) - 2.6, abs(t - 48.0) - 48.0));
+  float head = smoothstep(0.7, -0.7, length(float2((t - 4.0) / 1.5, across)) - 4.6);
+  float burnt = smoothstep(26.0, 6.0, t) * smoothstep(0.3, 1.0, strike);
+  float3 stick = mix(float3(0.80, 0.58, 0.36), float3(0.66, 0.44, 0.26), smoothstep(-1.0, 2.6, across));
+  stick = mix(stick, float3(0.16, 0.1, 0.1), burnt);
+  float3 tipColor = mix(float3(0.72, 0.2, 0.17), float3(0.2, 0.1, 0.1), burnt);
+  float body = max(wood, head);
+  float4 color = float4(mix(stick, tipColor, head) * body, body);
+
+  float flare = smoothstep(0.05, 0.45, strike);
+  float up = (5.0 - p.y) / (46.0 * flare + 0.01);
+  float sway = (noise(float2(time * 2.5, xy.y * 0.04)) - 0.5) * 9.0 * up;
+  float width = 13.0 * flare * sqrt(clamp(up * 4.0, 0.0, 1.0)) * (1.0 - up);
+  float heat = clamp(1.0 - abs(p.x - 3.0 - sway) / max(width, 0.01), 0.0, 1.0) * step(0.0, up) * step(up, 1.0);
+  float flame = smoothstep(0.0, 0.35, heat);
+  color = float4(fireColor(0.3 + heat), 1.0) * flame + color * (1.0 - flame);
+  return color * (1.0 - leaving);
 }
 
 half4 main(float2 xy) {
@@ -66,8 +106,6 @@ half4 main(float2 xy) {
   float turbulence = fbm(float2(xy.x * 0.045, xy.y * 0.028 + time * 2.6));
   float flame = (1.0 - rise) * 1.15 - turbulence * 0.95;
   flame = smoothstep(0.0, 0.55, flame) * smoothstep(-0.04, 0.05, rise) * step(4.0, height);
-  float3 fire = mix(float3(0.88, 0.22, 0.06), float3(1.0, 0.5, 0.12), smoothstep(0.15, 0.65, flame));
-  fire = mix(fire, float3(1.0, 0.82, 0.38), smoothstep(0.7, 1.0, flame));
 
   // Warm light around the fire.
   float fireY = origin.y + size.y * (1.0 - clamp(progress, 0.0, 1.0));
@@ -89,10 +127,12 @@ half4 main(float2 xy) {
   float3 color = paper * alpha;
   // Glow and sparks only show against the sky; added to paper or flame they'd wash out.
   float open = (1.0 - alpha) * (1.0 - flame);
-  color = mix(color, fire, flame * 0.92) + (float3(1.0, 0.5, 0.2) * glow + float3(0.95, 0.4, 0.1) * sparks) * open;
+  color = mix(color, fireColor(flame), flame * 0.92) + (float3(1.0, 0.5, 0.2) * glow + float3(0.95, 0.4, 0.1) * sparks) * open;
   float coverage = clamp(max(max(alpha, flame * 0.92), max(glow, sparks)), 0.0, 1.0);
   // Premultiplied: raise coverage to the brightest channel, since clipping red would turn fire green.
   coverage = clamp(max(coverage, max(color.r, max(color.g, color.b))), 0.0, 1.0);
-  return half4(half3(min(color, float3(1.0))), half(coverage));
+  float4 scene = float4(min(color, float3(1.0)), coverage);
+  float4 stick = matchstick(xy);
+  return half4(stick + scene * (1.0 - stick.a));
 }
 `)!;
