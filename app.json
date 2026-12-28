@@ -29,6 +29,12 @@
         }
       ]
     ],
-    "backgroundColor": "#12163A"
+    "backgroundColor": "#12163A",
+    "extra": {
+      "eas": {
+        "projectId": "8c1052da-5e17-49fb-9b69-e173fc274780"
+      }
+    },
+    "owner": "emergingrose"
   }
 }
