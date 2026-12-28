@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "Thirteen",
+    "slug": "thirteen",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#12163A",
+        "foregroundImage": "./assets/android-icon.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": ["expo-font", "expo-notifications"],
+    "backgroundColor": "#12163A"
+  }
+}
