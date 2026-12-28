@@ -31,21 +31,21 @@ export function SettingsSheet({
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
       <SafeAreaProvider>
-        <View className="flex-1 bg-dusk">
+        <View className="flex-1 bg-peach">
           <Page footer={<Button label="Done" onPress={onClose} />}>
-            <Text accessibilityRole="header" className="font-display text-4xl text-moon">
+            <Text accessibilityRole="header" className="font-display text-4xl text-night">
               Settings
             </Text>
             {notificationsOff && (
-              <View className="gap-3 rounded bg-night p-5">
-                <Text className="font-sans text-lg leading-6 text-moon">
+              <View className="gap-3 rounded bg-paper p-5">
+                <Text className="font-sans text-lg leading-6 text-night">
                   Notifications are off, so you won’t hear when an intention is ready or has burned.
                 </Text>
                 <Button label="Turn on notifications" onPress={onTurnOnNotifications} />
               </View>
             )}
             <PrefsForm prefs={prefs} onChange={onPrefs} />
-            <Text className="font-display text-2xl text-moon">How it works</Text>
+            <Text className="font-display text-2xl text-night">How it works</Text>
             <HowItWorks />
             {inProgress && (
               <StartOver

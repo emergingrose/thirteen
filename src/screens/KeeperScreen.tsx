@@ -20,7 +20,7 @@ export function KeeperScreen({
         </Text>
         <View
           className="bg-paper px-7 py-12"
-          style={{ boxShadow: "0 10px 30px rgba(60, 40, 90, 0.25)" }}
+          style={{ boxShadow: "0 10px 30px rgba(120, 60, 40, 0.25)" }}
         >
           <View className="absolute inset-x-0 top-1/2 h-px bg-crease" />
           <Text selectable className="font-display text-4xl text-night">
@@ -32,7 +32,6 @@ export function KeeperScreen({
         </Text>
       </View>
       <StartOver
-        dark
         label="Begin a new ritual"
         warning="This erases the intention you kept. Copy it somewhere first if you want to hold on to it."
         confirmLabel="Erase and begin"

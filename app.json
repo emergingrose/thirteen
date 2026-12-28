@@ -5,7 +5,7 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "dark",
+    "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.emergingrose.thirteen-app",
@@ -29,7 +29,7 @@
         }
       ]
     ],
-    "backgroundColor": "#12163A",
+    "backgroundColor": "#FFD9C2",
     "extra": {
       "eas": {
         "projectId": "8c1052da-5e17-49fb-9b69-e173fc274780"

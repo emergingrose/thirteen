@@ -10,13 +10,12 @@ export function IntroScreen({ onNext }: { onNext: () => void }) {
       <Pile count={13} />
       <Text
         accessibilityRole="header"
-        className="font-display text-4xl text-moon"
+        className="font-display text-4xl text-night"
       >
-        Write thirteen intentions, burn twelve, and keep the one that stays for
-        the coming year.
+        Thirteen Intentions
       </Text>
       {/* <HowItWorks /> */}
-      <Text className="font-sans text-lg leading-6 text-moon/80">
+      <Text className="font-sans text-lg leading-6 text-night/80">
         Write 13 intentions and choose an end date. 12 intentions will burn
         automatically at even intervals until the date you choose, or you can
         burn each manually. The 13th opens on your end date, and it’s yours to

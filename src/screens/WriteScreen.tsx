@@ -46,11 +46,11 @@ export function WriteScreen({ draft, onWrite, onNext, onBack }: Props) {
       <View className="gap-2">
         <Text
           accessibilityRole="header"
-          className="font-display text-4xl text-moon"
+          className="font-display text-4xl text-night"
         >
           Write your intentions
         </Text>
-        <Text className="font-sans text-lg leading-6 text-moon/80">
+        <Text className="font-sans text-lg leading-6 text-night/80">
           Any one of these could be the one you keep, so give some thought to
           what you’d like to work with this year.
         </Text>

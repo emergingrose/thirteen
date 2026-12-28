@@ -12,10 +12,10 @@ export function HowItWorks() {
     <View className="gap-4">
       {STEPS.map((step, i) => (
         <View key={step} className="flex-row gap-4">
-          <Text className="w-5 font-display text-2xl leading-7 text-moon">
+          <Text className="w-5 font-display text-2xl leading-7 text-night">
             {i + 1}
           </Text>
-          <Text className="flex-1 font-sans text-lg leading-6 text-moon">
+          <Text className="flex-1 font-sans text-lg leading-6 text-night">
             {step}
           </Text>
         </View>

@@ -6,10 +6,9 @@ module.exports = {
     extend: {
       colors: {
         night: '#12163A',
-        dusk: '#2A2C5E',
-        moon: '#F1EDF7',
-        paper: '#EAE5F0',
-        crease: '#D3CCDF',
+        peach: '#FFD9C2',
+        paper: '#FFF8F3',
+        crease: '#F1E2DA',
       },
       fontFamily: {
         display: ['Grenze_500Medium'],

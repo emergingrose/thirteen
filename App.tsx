@@ -31,7 +31,7 @@ export default function App() {
       {saved && (fontsLoaded || fontError) ? (
         <Thirteen saved={saved} />
       ) : (
-        <View className="flex-1 bg-night" />
+        <View className="flex-1 bg-peach" />
       )}
     </SafeAreaProvider>
   );
@@ -113,7 +113,7 @@ function Thirteen({ saved }: { saved: SavedState }) {
 
   return (
     <Sky burned={burned} sunrise={isOver}>
-      <StatusBar style={isOver ? 'dark' : 'light'} />
+      <StatusBar style="dark" />
       {screen()}
       <Pressable
         accessibilityRole="button"
@@ -121,7 +121,7 @@ function Thirteen({ saved }: { saved: SavedState }) {
         className="absolute right-3 min-h-[44px] justify-center px-3 active:opacity-70"
         style={{ top: top + 4 }}
       >
-        <Text className={`font-bold text-lg ${isOver ? 'text-night' : 'text-moon'}`}>Settings</Text>
+        <Text className="font-bold text-lg text-night">Settings</Text>
       </Pressable>
       <SettingsSheet
         visible={settingsOpen}

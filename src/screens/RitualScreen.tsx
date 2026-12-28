@@ -42,7 +42,7 @@ export function RitualScreen({ ritual, burnMode, now, onBurn, onSeen }: Props) {
       <View className="gap-2">
         <Text
           accessibilityRole="header"
-          className="font-display text-5xl text-moon"
+          className="font-display text-5xl text-night"
         >
           {times.length > 0
             ? `${times.length} left to burn`
@@ -50,7 +50,7 @@ export function RitualScreen({ ritual, burnMode, now, onBurn, onSeen }: Props) {
         </Text>
         <Text
           accessibilityLiveRegion="polite"
-          className="font-sans text-xl leading-7 text-moon"
+          className="font-sans text-xl leading-7 text-night"
         >
           {burningEarly
             ? earlyText(times.length)
@@ -71,7 +71,7 @@ export function RitualScreen({ ritual, burnMode, now, onBurn, onSeen }: Props) {
         <Pile count={canBurn ? intentions.length - 1 : intentions.length} />
       </View>
       {waiting && (
-        <Text className="font-sans text-lg leading-6 text-moon/80">
+        <Text className="font-sans text-lg leading-6 text-night/80">
           The last intention burns {formatWhen(times[times.length - 1], now)}. Then
           you’ll see the one you keep.
         </Text>

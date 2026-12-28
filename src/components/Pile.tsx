@@ -22,7 +22,7 @@ export function Pile({ count }: { count: number }) {
               top: 120 + y - PAPER.height / 2,
               zIndex: count - i,
               transform: [{ rotate: `${((i * 47) % 50) - 25}deg` }],
-              boxShadow: '0 2px 5px rgba(10, 10, 40, 0.45)',
+              boxShadow: '0 2px 5px rgba(120, 60, 40, 0.35)',
             }}
           >
             <View className="ml-auto h-full w-1/2 bg-crease" />

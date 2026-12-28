@@ -20,7 +20,7 @@ export function Calendar({ value, min, onChange }: Props) {
           disabled={month <= min}
           onPress={() => setMonth(new Date(year, monthIndex - 1, 1))}
         />
-        <Text className="font-display text-2xl text-moon">
+        <Text className="font-display text-2xl text-night">
           {month.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
         </Text>
         <MonthButton
@@ -31,7 +31,7 @@ export function Calendar({ value, min, onChange }: Props) {
       </View>
       <View className="flex-row flex-wrap">
         {WEEKDAYS.map((weekday) => (
-          <Text key={weekday} className="w-[14.28%] py-1 text-center font-sans text-sm text-moon/80">
+          <Text key={weekday} className="w-[14.28%] py-1 text-center font-sans text-sm text-night/80">
             {weekday}
           </Text>
         ))}
@@ -54,10 +54,10 @@ export function Calendar({ value, min, onChange }: Props) {
               accessibilityState={{ disabled, selected }}
               disabled={disabled}
               onPress={() => onChange(date)}
-              className={`h-11 w-[14.28%] items-center justify-center rounded ${selected ? 'bg-paper' : ''}`}
+              className={`h-11 w-[14.28%] items-center justify-center rounded ${selected ? 'bg-night' : ''}`}
             >
               <Text
-                className={`text-lg ${selected ? 'font-bold text-night' : 'font-sans text-moon'} ${disabled ? 'opacity-40' : ''}`}
+                className={`text-lg ${selected ? 'font-bold text-paper' : 'font-sans text-night'} ${disabled ? 'opacity-40' : ''}`}
               >
                 {i + 1}
               </Text>
@@ -81,7 +81,7 @@ function MonthButton({ label, glyph, disabled, onPress }: MonthButtonProps) {
       onPress={onPress}
       className={`h-11 w-11 items-center justify-center ${disabled ? 'opacity-30' : ''}`}
     >
-      <Text className="font-sans text-3xl text-moon">{glyph}</Text>
+      <Text className="font-sans text-3xl text-night">{glyph}</Text>
     </Pressable>
   );
 }
