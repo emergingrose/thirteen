@@ -1,12 +1,10 @@
 import { Text, View } from "react-native";
 
 const STEPS = [
-  "Write 13 intentions and choose an end date. They’re folded and shuffled, so you won’t know which is which.",
-  "Twelve of your intentions burn evenly until the date you choose.",
-  "When one is ready to burn, you get a notification. Open the app and hold the slip until it’s gone.",
-  "Don’t want to wait? Open the app and burn the next one early. The rest keep their times.",
-  "If you don’t burn a slip on its day, it burns by itself at midnight.",
-  "The thirteenth opens on your end date, and it’s yours to carry.",
+  "Write 13 intentions and choose an end date.",
+  "When one is ready to burn, you get a notification.",
+  "12 intentions will burn automatically at even intervals until the date you choose, or you can burn each manually.",
+  "The 13th opens on your end date, and it’s yours to tend for the year ahead.",
 ];
 
 export function HowItWorks() {

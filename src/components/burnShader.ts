@@ -1,7 +1,7 @@
 import { Skia } from '@shopify/react-native-skia';
 
 /**
- * A folded slip that burns from its bottom edge up.
+ * A folded piece of paper that burns from its bottom edge up.
  * progress: 0 whole, 1 gone. lit: 0 smouldering, 1 in full flame.
  */
 export const burnShader = Skia.RuntimeEffect.Make(`
@@ -31,7 +31,7 @@ float fbm(float2 p) {
   return noise(p) * 0.55 + noise(p * 2.1 + 7.3) * 0.3 + noise(p * 4.3 + 2.9) * 0.15;
 }
 
-// How far above the slip's bottom edge the fire has reached at this x, in slip heights.
+// How far above the paper's bottom edge the fire has reached at this x, in paper heights.
 float burnLine(float x) {
   return mix(-0.3, 1.3, progress) + (fbm(float2(x * 0.035, 3.7)) - 0.5) * 0.55;
 }

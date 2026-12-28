@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react';
 import { BackHandler, Pressable, Text, View } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Sky } from './src/components/Sky';
-import { SLIPS, type Prefs } from './src/lib/ritual';
+import { INTENTIONS, type Prefs } from './src/lib/ritual';
 import { DateScreen } from './src/screens/DateScreen';
 import { IntroScreen } from './src/screens/IntroScreen';
 import { KeeperScreen } from './src/screens/KeeperScreen';
@@ -71,10 +71,10 @@ function Thirteen({ saved }: { saved: SavedState }) {
   };
 
   const isOver = ritual !== null && ritual.times.length === 0 && ritual.unseen === 0;
-  const burned = ritual ? SLIPS - ritual.slips.length : 0;
+  const burned = ritual ? INTENTIONS - ritual.intentions.length : 0;
 
   const screen = () => {
-    if (ritual && isOver) return <KeeperScreen intention={ritual.slips[0]} onStartOver={startOver} />;
+    if (ritual && isOver) return <KeeperScreen intention={ritual.intentions[0]} onStartOver={startOver} />;
     if (ritual) {
       return (
         <RitualScreen

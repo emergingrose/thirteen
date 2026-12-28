@@ -4,9 +4,8 @@ import { AppState } from 'react-native';
 import {
   burnByHand,
   burnOverdue,
-  changeTiming,
   sealRitual,
-  SLIPS,
+  INTENTIONS,
   type Prefs,
   type Ritual,
 } from './lib/ritual';
@@ -27,35 +26,29 @@ type Action =
   | { type: 'markSeen' }
   | { type: 'startOver' };
 
-const emptyDraft = () => Array<string>(SLIPS).fill('');
+const emptyDraft = () => Array<string>(INTENTIONS).fill('');
 
 const initialState = (): State => ({
   draft: emptyDraft(),
-  prefs: { burnMode: 'hand', timing: 'day' },
+  prefs: { burnMode: 'hand' },
   ritual: null,
   now: Date.now(),
 });
 
 function reduce(state: State, action: Action, now: number): State {
-  const { ritual, prefs } = state;
+  const { ritual } = state;
   switch (action.type) {
     case 'tick':
       return state;
     case 'write':
       return { ...state, draft: state.draft.map((text, i) => (i === action.index ? action.text : text)) };
-    case 'setPrefs': {
-      const retimed = ritual && action.prefs.timing !== prefs.timing;
-      return {
-        ...state,
-        prefs: action.prefs,
-        ritual: retimed ? changeTiming(ritual, action.prefs.timing, now) : ritual,
-      };
-    }
+    case 'setPrefs':
+      return { ...state, prefs: action.prefs };
     case 'seal':
       return {
         ...state,
         draft: emptyDraft(),
-        ritual: sealRitual(state.draft, action.endsAt, prefs.timing, now),
+        ritual: sealRitual(state.draft, action.endsAt, now),
       };
     case 'burnByHand':
       return ritual ? { ...state, ritual: burnByHand(ritual, action.due) } : state;
@@ -74,14 +67,20 @@ function reducer(state: State, action: Action & { now: number }): State {
 
 async function loadSaved(): Promise<SavedState> {
   try {
-    return JSON.parse((await AsyncStorage.getItem(STORAGE_KEY)) ?? '{}');
+    const saved = JSON.parse((await AsyncStorage.getItem(STORAGE_KEY)) ?? '{}');
+    // Rituals saved by early builds call the intentions "slips".
+    if (saved.ritual?.slips) {
+      const { slips, ...ritual } = saved.ritual;
+      saved.ritual = { ...ritual, intentions: slips };
+    }
+    return saved;
   } catch (error) {
     console.warn('Could not read the saved ritual', error);
     return {};
   }
 }
 
-/** Holds the whole app's state: loads it, saves it, and burns overdue slips as time passes. */
+/** Holds the whole app's state: loads it, saves it, and burns overdue intentions as time passes. */
 export function useThirteen(saved: SavedState) {
   const [state, rawDispatch] = useReducer(reducer, saved, (loaded) =>
     reducer({ ...initialState(), ...loaded }, { type: 'tick', now: Date.now() }),

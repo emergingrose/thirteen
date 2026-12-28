@@ -35,7 +35,7 @@ export function WriteScreen({ draft, onWrite, onNext, onBack }: Props) {
       footer={
         <>
           <Button
-            label={left ? `${left} left to write` : "Choose the date"}
+            label={left ? `${left} left` : "Choose the date"}
             disabled={left > 0}
             onPress={onNext}
           />
@@ -51,9 +51,8 @@ export function WriteScreen({ draft, onWrite, onNext, onBack }: Props) {
           Write your intentions
         </Text>
         <Text className="font-sans text-lg leading-6 text-moon/80">
-          Any one of these could be the one you keep, so only write what you’d
-          be glad to work on. Mix big ones with small joys, and keep them about
-          you.
+          Any one of these could be the one you keep, so give some thought to
+          what you’d like to work with this year.
         </Text>
       </View>
       <View className="gap-3">

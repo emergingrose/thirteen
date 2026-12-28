@@ -4,20 +4,10 @@ function startOfDay(time: number) {
   return new Date(time).setHours(0, 0, 0, 0);
 }
 
-function formatClock(date: Date) {
-  return date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-}
-
-/** "midnight" or "1:30 AM" */
-export function formatDeadline(time: number) {
-  const date = new Date(time);
-  return date.getHours() === 0 && date.getMinutes() === 0 ? 'midnight' : formatClock(date);
-}
-
 /** "today at 9:00 PM", "tomorrow at 9:00 PM", "on Fri, Jan 8 at 9:00 PM" */
 export function formatWhen(time: number, now: number) {
   const date = new Date(time);
-  const clock = formatClock(date);
+  const clock = date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
   const daysAway = Math.round((startOfDay(time) - startOfDay(now)) / DAY);
   if (daysAway === 0) return `today at ${clock}`;
   if (daysAway === 1) return `tomorrow at ${clock}`;

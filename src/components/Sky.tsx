@@ -5,7 +5,7 @@ import { interpolateColor } from 'react-native-reanimated';
 
 const LAST_NIGHT_STEP = 11;
 
-/** The longest night, a little lighter with each burned slip, then sunrise after the twelfth. */
+/** The longest night, a little lighter with each burned intention, then sunrise after the twelfth. */
 function skyColors(burned: number, sunrise: boolean): [string, string] {
   if (sunrise) return ['#9DBFE3', '#FFC9A3'];
   const steps = [0, LAST_NIGHT_STEP];

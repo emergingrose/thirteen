@@ -19,13 +19,13 @@ export function DateScreen({ now, prefs, onPrefs, onSeal, onBack }: Props) {
   const today = new Date(now);
   const [endDate, setEndDate] = useState(() => new Date(atHour(today, 0, 12)));
   const endsAt = endOfRitual(endDate);
-  const times = burnTimes(now, endsAt, prefs.timing);
+  const times = burnTimes(now, endsAt);
 
   return (
     <Page
       footer={
         <>
-          <Button label="Fold and shuffle the slips" onPress={() => onSeal(endsAt)} />
+          <Button label="Fold and shuffle my intentions" onPress={() => onSeal(endsAt)} />
           <Button quiet label="Back" onPress={onBack} />
         </>
       }
@@ -35,7 +35,7 @@ export function DateScreen({ now, prefs, onPrefs, onSeal, onBack }: Props) {
           When does it end?
         </Text>
         <Text className="font-sans text-lg leading-6 text-moon/80">
-          Twelve slips will burn between now and this date.
+          Twelve intentions will burn between now and this date.
         </Text>
       </View>
       <Calendar value={endDate} min={new Date(atHour(today, 0, 1))} onChange={setEndDate} />
@@ -45,8 +45,7 @@ export function DateScreen({ now, prefs, onPrefs, onSeal, onBack }: Props) {
       </Text>
       <PrefsForm prefs={prefs} onChange={onPrefs} />
       <Text className="font-sans text-lg leading-6 text-moon/80">
-        You can change both of these later in Settings. Once the slips are folded, you can’t read or edit
-        them.
+        You can change this later in Settings. Once your intentions are set, you can’t read or edit them.
       </Text>
     </Page>
   );

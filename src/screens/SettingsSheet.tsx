@@ -39,7 +39,7 @@ export function SettingsSheet({
             {notificationsOff && (
               <View className="gap-3 rounded bg-night p-5">
                 <Text className="font-sans text-lg leading-6 text-moon">
-                  Notifications are off, so you won’t hear when a slip is ready or has burned.
+                  Notifications are off, so you won’t hear when an intention is ready or has burned.
                 </Text>
                 <Button label="Turn on notifications" onPress={onTurnOnNotifications} />
               </View>
@@ -50,8 +50,8 @@ export function SettingsSheet({
             {inProgress && (
               <StartOver
                 label="Start over"
-                warning="This erases every slip that’s left, including the one you’d keep. It can’t be undone."
-                confirmLabel="Erase the slips"
+                warning="This erases every intention that’s left, including the one you’d keep. It can’t be undone."
+                confirmLabel="Erase my intentions"
                 onConfirm={onStartOver}
               />
             )}

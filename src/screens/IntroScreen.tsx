@@ -15,10 +15,12 @@ export function IntroScreen({ onNext }: { onNext: () => void }) {
         Write thirteen intentions, burn twelve, and keep the one that stays for
         the coming year.
       </Text>
-      <HowItWorks />
+      {/* <HowItWorks /> */}
       <Text className="font-sans text-lg leading-6 text-moon/80">
-        You can have slips burn by themselves at a scheduled interval based on
-        the date you choose to reveal your thirteenth intention.
+        Write 13 intentions and choose an end date. 12 intentions will burn
+        automatically at even intervals until the date you choose, or you can
+        burn each manually. The 13th opens on your end date, and it’s yours to
+        tend for the year ahead.
       </Text>
     </Page>
   );
