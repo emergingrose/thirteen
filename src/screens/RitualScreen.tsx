@@ -82,8 +82,8 @@ export function RitualScreen({ ritual, burnMode, now, onBurn, onSeen }: Props) {
       </View>
       {waiting && (
         <Text className="font-sans text-lg leading-6 text-night/80">
-          The last intention burns {formatWhen(times[times.length - 1], now)}. Then
-          you’ll see the one you keep.
+          The last intention burns {formatWhen(times[times.length - 1], now)}.
+          Then you’ll see the one you keep.
         </Text>
       )}
     </Page>
@@ -110,7 +110,7 @@ function statusText(
   if (ready > 0) {
     const waiting =
       ready > 1 ? `${ready} intentions are ready.` : "An intention is ready.";
-    return `${waiting} Press it until it catches fire, or it burns automatically at midnight.`;
+    return `${waiting} Press it until it catches fire.`;
   }
   return `The next one ${burnMode === "hand" ? "is ready" : "burns"} ${formatWhen(times[0], now)}.`;
 }
