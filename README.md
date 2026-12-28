@@ -1,6 +1,6 @@
 # Thirteen
 
-Write 13 intentions and pick an end date. Twelve burn unseen, evenly spaced until then; the thirteenth is revealed and stays with you. No account, no server: everything is stored on the phone.
+Mainly an iOS app where the user writes 13 intentions and picks an end date. Twelve intentions "burn" at evenly-spaced intervals until then, after which the thirteenth is revealed. Everything is stored on the phone. This replicates a winter solstice ritual for users who don't want to physically burn their intentions and would like to use an app instead.
 
 ```sh
 npm install
