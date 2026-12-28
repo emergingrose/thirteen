@@ -20,6 +20,7 @@ export function RitualScreen({ ritual, burnMode, now, onBurn, onSeen }: Props) {
   const ready = readyCount(ritual, now);
   // The due time of the intention chosen to burn early, so the choice ends with that intention.
   const [earlyDue, setEarlyDue] = useState<number | null>(null);
+  const [caughtDue, setCaughtDue] = useState<number | null>(null);
   const canBurn = unseen === 0 && (ready > 0 || earlyDue === times[0]);
   const burningEarly = canBurn && ready === 0;
   const waiting = unseen === 0 && !canBurn;
@@ -28,7 +29,12 @@ export function RitualScreen({ ritual, burnMode, now, onBurn, onSeen }: Props) {
     <Page
       footer={
         burningEarly ? (
-          <Button quiet label="Not now" onPress={() => setEarlyDue(null)} />
+          <Button
+            quiet
+            label="Not now"
+            disabled={caughtDue === times[0]}
+            onPress={() => setEarlyDue(null)}
+          />
         ) : (
           waiting && (
             <Button
@@ -66,7 +72,11 @@ export function RitualScreen({ ritual, burnMode, now, onBurn, onSeen }: Props) {
           />
         )}
         {canBurn && (
-          <BurningIntention key={intentions.length} onBurned={() => onBurn(times[0])} />
+          <BurningIntention
+            key={intentions.length}
+            onCatch={() => setCaughtDue(times[0])}
+            onBurned={() => onBurn(times[0])}
+          />
         )}
         <Pile count={canBurn ? intentions.length - 1 : intentions.length} />
       </View>
@@ -82,8 +92,8 @@ export function RitualScreen({ ritual, burnMode, now, onBurn, onSeen }: Props) {
 
 function earlyText(left: number) {
   return left === 1
-    ? "Press and hold it until it’s gone. This is the 12th intention, and you’ll see the one you keep for the year today."
-    : "Press and hold it until it’s gone.";
+    ? "Press it until it catches fire. This is the 12th intention, and you’ll see the one you keep for the year today."
+    : "Press it until it catches fire.";
 }
 
 function statusText(
@@ -100,7 +110,7 @@ function statusText(
   if (ready > 0) {
     const waiting =
       ready > 1 ? `${ready} intentions are ready.` : "An intention is ready.";
-    return `${waiting} Press and hold it until it’s gone, or it burns automatically at midnight.`;
+    return `${waiting} Press it until it catches fire, or it burns automatically at midnight.`;
   }
   return `The next one ${burnMode === "hand" ? "is ready" : "burns"} ${formatWhen(times[0], now)}.`;
 }

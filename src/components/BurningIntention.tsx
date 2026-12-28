@@ -14,18 +14,21 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { burnShader } from './burnShader';
 
 const BURN_MS = 4500;
+const CATCH_MS = 1000;
 const CRACKLE_MS = 350;
 const CANVAS_HEIGHT = 340;
 const PAPER_HEIGHT = 120;
 const PAPER_TOP = CANVAS_HEIGHT - PAPER_HEIGHT - 20;
 
 type Props = {
-  /** Burns without being held, to show an intention that already went by itself. */
+  /** Burns without being pressed, to show an intention that already went by itself. */
   burnsAlone?: boolean;
+  /** A press ended after the fire caught, so it will burn to the end. */
+  onCatch?: () => void;
   onBurned: () => void;
 };
 
-export function BurningIntention({ burnsAlone, onBurned }: Props) {
+export function BurningIntention({ burnsAlone, onCatch, onBurned }: Props) {
   const width = Math.min(useWindowDimensions().width, 480);
   const paperWidth = width * 0.68;
   const left = (width - paperWidth) / 2;
@@ -70,6 +73,7 @@ export function BurningIntention({ burnsAlone, onBurned }: Props) {
   };
 
   const letGo = () => {
+    if (progress.get() * BURN_MS >= CATCH_MS) return onCatch?.();
     clearInterval(crackle.current);
     cancelAnimation(progress);
     lit.set(withTiming(0, { duration: 400 }));
@@ -78,7 +82,10 @@ export function BurningIntention({ burnsAlone, onBurned }: Props) {
   // Runs once: the intention lights when it appears.
   useEffect(() => {
     if (burnsAlone) light();
-    return () => clearInterval(crackle.current);
+    return () => {
+      clearInterval(crackle.current);
+      cancelAnimation(progress);
+    };
   }, []);
 
   return (

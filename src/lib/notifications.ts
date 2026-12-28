@@ -37,7 +37,7 @@ function planNotifications(ritual: Ritual, mode: BurnMode) {
     ...ritual.times.map((time) => ({
       time,
       title: "An intention is ready to burn",
-      body: "Open the app and hold it to burn it. Otherwise it burns automatically at midnight.",
+      body: "Open the app to burn it.",
     })),
     { time: deadline(ritual.times[last]), ...finale },
   ];
